@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>📚 BookNest</h2>
+    <p>LIBRARY SYSTEM</p>
+    <a href="#dashboard">🏠 Dashboard</a>
+    <a href="#add">➕ Add Books</a>
+    <a href="#issue">📖 Issue Books</a>
+    <a href="#return">↩ Return Books</a>
+    <a href="#available">📚 Available Books</a>
+    <a href="#issued">📋 Issued Books</a>
+</div>
+
+<div class="main">
+
+    <header id="dashboard">
+        <div>
+            <h1>Library Dashboard</h1>
+            <p>Welcome to your smart library!</p>
+        </div>
+        <span>👤 Admin</span>
+    </header>
+
+    <div class="cards">
+        <div class="card purple">
+            <h3>Total Books</h3>
+            <h1 id="total">0</h1>
+        </div>
+        <div class="card green">
+            <h3>Available Books</h3>
+            <h1 id="availableCount">0</h1>
+        </div>
+        <div class="card orange">
+            <h3>Issued Books</h3>
+            <h1 id="issuedCount">0</h1>
+        </div>
+    </div>
+
+    <section id="add">
+        <h2>➕ Add New Book</h2>
+        <form id="bookForm">
+            <input id="bookName" placeholder="Book Name" required>
+            <input id="author" placeholder="Author Name" required>
+            <input id="quantity" type="number"
+                min="1" placeholder="Quantity" required>
+            <button type="submit">Add Book</button>
+        </form>
+    </section>
+
+    <section id="issue">
+        <h2>📖 Issue Book to Student</h2>
+        <form id="issueForm">
+            <select id="issueBook" required>
+                <option value="">Select Book</option>
+            </select>
+            <input id="studentName"
+                placeholder="Student Name" required>
+            <button type="submit">Issue Book</button>
+        </form>
+    </section>
+
+    <section id="available">
+        <h2>📚 Available Books</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Book Name</th>
+                        <th>Author</th>
+                        <th>Total</th>
+                        <th>Available</th>
+                    </tr>
+                </thead>
+                <tbody id="bookList"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="issued">
+        <h2>📋 Issued Books</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Book Name</th>
+                        <th>Student</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="issuedList"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="return">
+        <h2>↩ Return Books</h2>
+        <p>Return a book using the Return button in the Issued Books table above.</p>
+    </section>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
